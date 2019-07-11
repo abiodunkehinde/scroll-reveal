@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Scroll Reveal</title>
+  <style>
+    body { margin: 0; height: 300vh; background: #f1f2f6; }
+    .reveal { opacity: 0; transform: translateY(50px); transition: 0.8s; }
+    .reveal.active { opacity: 1; transform: translateY(0); }
+    .box { width: 300px; height: 200px; background: #f368e0; margin: 100px auto; border-radius: 16px; }
+  </style>
+</head>
+<body>
+  <div class="reveal box"></div>
+  <div class="reveal box"></div>
+  <div class="reveal box"></div>
+  <script>
+    window.addEventListener('scroll', () => {
+      document.querySelectorAll('.reveal').forEach(el => {
+        if(el.getBoundingClientRect().top < window.innerHeight * 0.8) el.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>
